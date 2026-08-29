@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+# An APPEND, not a merge. A strategic-merge patch replaces the egress list
+# wholesale — it would silently drop the apiserver and DNS peers and hand back
+# the false positives this profile exists to remove.
+patches:
+  - target: {kind: ContainerProfile, name: flux-source-controller-network}
+    patch: |-
+      - op: add
+        path: /spec/egress/-
+        value:
+          identifier: git-and-oci-upstream
+          type: external
+          dnsNames: [github.com., ghcr.io.]
+          ipAddresses: [140.82.112.0/20, 185.199.108.0/22]
+          ports: [{name: TCP-443, port: 443, protocol: TCP}]

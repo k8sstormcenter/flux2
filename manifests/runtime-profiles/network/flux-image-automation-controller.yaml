@@ -1,0 +1,44 @@
+apiVersion: spdx.softwarecomposition.kubescape.io/v1beta1
+kind: ContainerProfile
+metadata:
+  name: flux-image-automation-controller-network
+  namespace: flux-system
+  labels: {app.kubernetes.io/part-of: flux, signature.kubescape.io/bundle: flux, signature.kubescape.io/fragment-class: admission}
+  annotations: {kubescape.io/managed-by: User}
+spec:
+  ingress:
+  - identifier: kubelet-probes
+    type: internal
+    entity: host
+    ports:
+    - {name: TCP-9440, port: 9440, protocol: TCP}
+    - {name: TCP-9090, port: 9090, protocol: TCP}
+    - {name: TCP-8080, port: 8080, protocol: TCP}
+  egress:
+  - identifier: kube-apiserver
+    ipAddress: 10.43.0.1
+    namespaceSelector:
+      matchLabels: {kubernetes.io/metadata.name: default}
+    podSelector:
+      matchLabels: {component: apiserver, provider: kubernetes}
+    ports:
+    - {name: TCP-443, port: 443, protocol: TCP}
+    type: internal
+  - identifier: kube-dns
+    type: internal
+    serviceRefNamespace: kube-system
+    serviceRefName: kube-dns
+    ports:
+    - {name: UDP-53, port: 53, protocol: UDP}
+  - identifier: source-controller
+    type: internal
+    serviceRefNamespace: flux-system
+    serviceRefName: source-controller
+    ports:
+    - {name: TCP-80, port: 80, protocol: TCP}
+  - identifier: notification-controller
+    type: internal
+    serviceRefNamespace: flux-system
+    serviceRefName: notification-controller
+    ports:
+    - {name: TCP-80, port: 80, protocol: TCP}

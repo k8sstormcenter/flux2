@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - flux-helm-controller.yaml
+  - flux-image-automation-controller.yaml
+  - flux-image-reflector-controller.yaml
+  - flux-kustomize-controller.yaml
+  - flux-notification-controller.yaml
+  - flux-source-controller.yaml
