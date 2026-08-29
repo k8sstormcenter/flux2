@@ -134,7 +134,7 @@ Kustomizations and HelmReleases — then generalised: per-PID and per-reconcile
 paths reduced to wildcards, volatile temp files collapsed, the controller's own
 binary allowed its arguments while shells stay literal.
 
-Measured with all six bound, on kubescape node-agent `net-v2s`:
+Measured with all six bound:
 
 | controller | benign false positives | attack alerts | distinct rules |
 |---|---|---|---|
@@ -156,3 +156,7 @@ on other workloads. The `kubelet-probes` ingress entry is therefore correct by
 construction but **unverified on Flux specifically** — nothing here exercises it,
 because no ingress rule fires at all. Tracked upstream; stated here rather than
 implied to be proven.
+
+## What the detection can render into
+<img width="1918" height="1123" alt="Screenshot 2026-08-29 at 19 10 33" src="https://github.com/user-attachments/assets/4e041bac-866d-490a-880b-f8700dd69c8d" />
+
